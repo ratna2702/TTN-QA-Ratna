@@ -1,0 +1,24 @@
+ID,Title,Endpoint,Method,Category,Precondition,Steps,Expected Result,Status Code,Priority
+API-POS-001,Retrieve API status,/status,GET,Positive,API is reachable,Send GET /status,"Response contains version, environment, and app_name",200,High
+API-POS-002,Retrieve paginated products,/products,GET,Positive,API is reachable,Send GET /products,"Paginated data array returned with id, name, price, in_stock",200,High
+API-POS-003,Retrieve categories and brands,"/categories, /brands",GET,Positive,API is reachable,Send GET /categories and GET /brands,"Both return lists with id, name, slug",200,High
+API-NEG-001,Login with invalid credentials,/users/login,POST,Negative,API is reachable,Send POST /users/login with wrong email/password,Login rejected. No access_token returned,401,High
+API-NEG-002,Retrieve non-existent product,/products/{id},GET,Negative,API is reachable,Send GET /products/invalid-product-id,Product not found error returned,404,High
+API-NEG-003,Access protected endpoint without token,/users/me,GET,Negative,No auth token,Send GET /users/me without Authorization header,Access denied,401,High
+API-BND-001,Request page beyond last page,/products?page=999,GET,Boundary,API is reachable,Send GET /products?page=999,Empty data array returned. No server error,200,Medium
+API-BND-002,Search with empty keyword,/products?search=,GET,Boundary,API is reachable,Send GET /products?search= (empty value),Returns product list. No error,200,Medium
+API-AUT-001,Valid login returns Bearer token,/users/login,POST,Authentication,Valid user credentials,Send POST /users/login with valid email and password,"access_token, token_type (bearer), expires_in returned",200,High
+API-AUT-002,Invalid Bearer token rejected,/users/me,GET,Authentication,Invalid token available,Send GET /users/me with Authorization: Bearer invalidtoken,Token rejected. No user data returned,401,High
+API-AUT-003,Login with empty request body,/users/login,POST,Authentication,API is reachable,Send POST /users/login with {},Invalid login request error returned,422,Medium
+API-AUZ-001,Customer denied access to user list,/users,GET,Authorization,Customer Bearer token,Send GET /users with customer token,Access denied for non-admin role,403,High
+API-AUZ-002,Admin can access user list,/users,GET,Authorization,Admin Bearer token,Send GET /users with admin token,Paginated user list returned,200,High
+API-AUZ-003,Customer can access own profile,/users/me,GET,Authorization,Customer Bearer token,Send GET /users/me with customer token,Authenticated user profile returned,200,High
+API-VAL-001,Register with weak password,/users/register,POST,Validation,Unique email available,Send POST /users/register with password weak,Validation errors for password policy,422,High
+API-VAL-002,Register with duplicate email,/users/register,POST,Validation,Existing email known,Send POST /users/register with customer@practicesoftwaretesting.com,Email already exists validation error,422,High
+API-VAL-003,Login with missing password field,/users/login,POST,Validation,API is reachable,Send POST /users/login with email only (no password),Request rejected with validation/auth error,401,Medium
+API-STC-001,200 OK for valid resource read,/products,GET,Status Codes,API is reachable,Send valid GET /products,Successful response with product data,200,High
+API-STC-002,401 Unauthorized for missing auth,/users/me,GET,Status Codes,No token provided,Send GET /users/me without header,Unauthorized response,401,High
+API-STC-003,404 Not Found for invalid resource,/products/{id},GET,Status Codes,API is reachable,Send GET /products/invalid-id,Not found message returned,404,High
+API-ERR-001,Invalid login returns error object,/users/login,POST,Error Handling,API is reachable,Send invalid credentials,Response body contains error key (e.g. Unauthorized),401,High
+API-ERR-002,Validation errors return field-level messages,/users/register,POST,Error Handling,API is reachable,Send invalid registration payload,Response contains field-specific error arrays (password/email),422,High
+API-ERR-003,Empty login body returns descriptive error,/users/login,POST,Error Handling,API is reachable,Send {} as body,"Response contains error: Invalid login request",422,Medium
