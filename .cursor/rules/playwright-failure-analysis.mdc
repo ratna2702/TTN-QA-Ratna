@@ -1,0 +1,37 @@
+---
+description: Analyze Playwright failures before fixing — structured root-cause response
+globs: automation/**/*.spec.js,automation/**/*.js
+alwaysApply: false
+---
+
+# Playwright Failure Analysis
+
+When a Playwright test fails, **do not** jump straight to fixes or ask "should I fix this?"
+
+Instead, respond with a structured analysis titled **"Analyze this Playwright failure"**.
+
+## Required sections
+
+1. **Root cause** — What actually failed (locator, assertion, timeout, API status, etc.)
+2. **Why it happened** — App behaviour, test assumption, environment, data, timing, or shared state
+3. **Possible fixes** — 2–4 options, from smallest change to larger
+4. **Best fix** — One recommended approach and why
+5. **Confidence level** — High / Medium / Low, with a short reason
+
+## Constraints
+
+- Prefer the **smallest** change that addresses the root cause
+- Do **not** rewrite entire specs, page objects, or helpers unless clearly necessary
+- Use failure artifacts when available: error context, screenshots, traces, network logs
+- Distinguish **test bug** vs **app bug** vs **environment flakiness**
+- Only implement a fix after analysis, unless the user explicitly asked to fix in the same message
+
+## Example opener
+
+> **Analyze this Playwright failure**
+>
+> **Root cause:** …
+> **Why it happened:** …
+> **Possible fixes:** …
+> **Best fix:** …
+> **Confidence level:** Medium — …
