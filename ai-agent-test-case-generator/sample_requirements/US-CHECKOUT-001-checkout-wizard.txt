@@ -1,0 +1,13 @@
+User Story: US-CHECKOUT-001 — Checkout wizard
+
+As a logged-in customer with items in the cart, I want to complete a multi-step checkout (billing, payment, review)
+so that I can place an order and receive confirmation.
+
+Acceptance criteria:
+- User can progress through each wizard step with valid data.
+- Required billing fields block progress when missing.
+- User can return to cart from checkout without losing cart contents.
+- Order confirmation is shown after successful submission.
+
+Application context: Practice Software Testing Toolshop v5.0
+https://practicesoftwaretesting.com
